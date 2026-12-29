@@ -153,8 +153,7 @@ install_claude_plugin "frontend-design"
 
 # -----------------------------------------
 # 3. gstack (Garry Tan's Claude Code skills)
-#    Used for: /investigate, /design-shotgun, /canary,
-#              /freeze, /guard, /unfreeze, /retro
+#    Verify the course commands in the final check below.
 # -----------------------------------------
 print_step "Installing gstack (selected commands for nCode lessons)"
 
@@ -246,7 +245,7 @@ install_marketplace_skill "agamm/claude-code-owasp"   "OWASP 2025 Security (120+
 print_step "Verifying installation"
 
 # Verify gstack skill files exist on disk (most reliable check)
-GSTACK_SKILLS=(investigate design-shotgun canary freeze guard unfreeze retro)
+GSTACK_SKILLS=(design-shotgun canary freeze guard unfreeze retro)
 GSTACK_OK=1
 if [ -d "$GSTACK_DIR" ]; then
   for skill in "${GSTACK_SKILLS[@]}"; do
@@ -256,7 +255,7 @@ if [ -d "$GSTACK_DIR" ]; then
     fi
   done
   if [ "$GSTACK_OK" = "1" ]; then
-    print_done "All 7 gstack skills present"
+    print_done "All ${#GSTACK_SKILLS[@]} gstack skills present"
   fi
 else
   print_warn "gstack directory not found at $GSTACK_DIR"
